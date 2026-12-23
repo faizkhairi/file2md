@@ -84,6 +84,17 @@ class TestConvertCommand:
 
 
 class TestBatchCommand:
+    def test_batch_matches_uppercase_extension(self, sample_pdf: Path, tmp_path: Path) -> None:
+        input_dir = tmp_path / "upper"
+        input_dir.mkdir()
+        (input_dir / "REPORT.PDF").write_bytes(sample_pdf.read_bytes())
+        out_dir = tmp_path / "out"
+
+        result = CliRunner().invoke(cli, ["batch", str(input_dir), "--out-dir", str(out_dir)])
+
+        assert result.exit_code == 0
+        assert (out_dir / "REPORT.md").exists()
+
     def test_batch_convert(self, sample_pdf: Path, sample_docx: Path, tmp_path: Path) -> None:
         # Create input dir with files
         input_dir = tmp_path / "input"
