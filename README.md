@@ -27,10 +27,10 @@ Convert PDF and DOCX files to clean, grep-friendly Markdown optimized for AI too
 pip install file2md
 
 # With web UI
-pip install file2md[web]
+pip install "file2md[web]"
 
 # Development (all dependencies)
-pip install file2md[all]
+pip install "file2md[all]"
 ```
 
 ## Quick Start
@@ -86,7 +86,7 @@ Batch convert all PDF/DOCX files in a directory.
 |------|-------------|
 | `--out-dir` | Output directory (required) |
 | `--recursive` | Process subdirectories |
-| All flags from `convert` | Same options available |
+| Other flags from `convert` | All except `-o / --output` |
 
 ### `file2md serve`
 
@@ -102,6 +102,7 @@ Start the web UI server.
 | Code | Meaning |
 |------|---------|
 | `0` | Success |
+| `1` | Output file already exists, or web dependencies are not installed |
 | `2` | Unsupported file type |
 | `3` | Extraction failed |
 | `4` | Scanned PDF detected (no OCR) |
@@ -113,7 +114,7 @@ Start the web UI server.
 Every converted file includes a metadata comment:
 
 ```markdown
-<!-- source: document.pdf | converted: 2026-02-26T12:00:00Z | converter: file2md v0.1.0 -->
+<!-- source: document.pdf | converted: 2026-02-26T12:00:00Z | converter: file2md v0.3.0 -->
 ```
 
 With `--frontmatter`:
@@ -122,7 +123,7 @@ With `--frontmatter`:
 ---
 source: document.pdf
 converted: 2026-02-26T12:00:00Z
-converter: file2md v0.1.0
+converter: file2md v0.3.0
 ---
 ```
 

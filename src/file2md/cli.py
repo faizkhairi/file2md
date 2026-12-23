@@ -10,7 +10,7 @@ import click
 
 from . import __version__
 from .convert import convert_file
-from .utils import ConversionOptions, ExitCode
+from .utils import SUPPORTED_EXTENSIONS, ConversionOptions, ExitCode
 
 
 @click.group()
@@ -135,9 +135,10 @@ def batch(
     )
 
     # Find files
-    pattern_pdf = "**/*.pdf" if recursive else "*.pdf"
-    pattern_docx = "**/*.docx" if recursive else "*.docx"
-    files = sorted(set(input_dir.glob(pattern_pdf)) | set(input_dir.glob(pattern_docx)))
+    candidates = input_dir.rglob("*") if recursive else input_dir.glob("*")
+    files = sorted(
+        p for p in candidates if p.is_file() and p.suffix.lower() in SUPPORTED_EXTENSIONS
+    )
 
     if not files:
         if not quiet:
